@@ -69,6 +69,7 @@ pnpm --filter @wgis/web <command>
 ## Testing
 
 No test framework is currently configured. When adding tests:
+
 - Consider using Vitest for its Vite integration
 - Place tests in `__tests__/` directories or `*.test.js` files
 
@@ -84,11 +85,11 @@ No test framework is currently configured. When adding tests:
 
 ```javascript
 // External packages first
-import { open } from 'shapefile'
+import { open } from "shapefile"
 
 // Internal imports (relative paths with .js extension optional)
-import { L } from './config'
-import { wgs84togcj02, gcj02tobd09 } from '@wgis/kit'
+import { L } from "./config"
+import { wgs84togcj02, gcj02tobd09 } from "@wgis/kit"
 
 // Named exports preferred over default exports
 export { functionA, functionB }
@@ -96,16 +97,17 @@ export { functionA, functionB }
 
 ### Naming Conventions
 
-| Type | Convention | Example |
-|------|------------|---------|
-| Functions | camelCase | `readShapefile`, `wgs84togcj02` |
-| Constants | UPPER_SNAKE or camelCase | `TRANSFORM_TYPES`, `x_PI` |
-| Files | kebab-case | `coord-transform.js`, `file-panel.js` |
-| Classes | PascalCase | `L.TileLayer` |
+| Type      | Convention               | Example                               |
+| --------- | ------------------------ | ------------------------------------- |
+| Functions | camelCase                | `readShapefile`, `wgs84togcj02`       |
+| Constants | UPPER_SNAKE or camelCase | `TRANSFORM_TYPES`, `x_PI`             |
+| Files     | kebab-case               | `coord-transform.js`, `file-panel.js` |
+| Classes   | PascalCase               | `L.TileLayer`                         |
 
 ### Coordinate Function Naming
 
 Follow the pattern: `{source}to{target}`
+
 - `wgs84togcj02` - WGS84 to GCJ-02
 - `gcj02tobd09` - GCJ-02 to BD-09
 - `bd09togcj02` - BD-09 to GCJ-02
@@ -114,11 +116,11 @@ Follow the pattern: `{source}to{target}`
 
 ```javascript
 // Prefer const for immutable values
-const PI = 3.1415926535897932384626;
+const PI = 3.1415926535897932384626
 const features = []
 
 // Use let only when reassignment is needed
-let dlat = transformlat(lng - 105.0, lat - 35.0);
+let dlat = transformlat(lng - 105.0, lat - 35.0)
 ```
 
 ### Function Style
@@ -126,12 +128,12 @@ let dlat = transformlat(lng - 105.0, lat - 35.0);
 ```javascript
 // Named function expressions for exports
 const functionName = function functionName(param1, param2) {
-    // implementation
-};
+  // implementation
+}
 
 // Or async functions with export
 export async function readShapefile(shpBuffer, dbfBuffer) {
-    // implementation
+  // implementation
 }
 ```
 
@@ -151,15 +153,15 @@ export async function readShapefile(shpBuffer, dbfBuffer) {
 ```javascript
 // Throw descriptive errors
 if (!transformFn) {
-    throw new Error(`Unknown transform: ${transform}`)
+  throw new Error(`Unknown transform: ${transform}`)
 }
 
 // Use try-catch in async operations
 try {
-    const geojson = await readShapefileFromFiles(shpFile, dbfFile)
+  const geojson = await readShapefileFromFiles(shpFile, dbfFile)
 } catch (err) {
-    console.error(err)
-    status.textContent = `加载失败: ${err.message}`
+  console.error(err)
+  status.textContent = `加载失败: ${err.message}`
 }
 ```
 
@@ -169,12 +171,12 @@ Place in `packages/kit/types/` mirroring `src/` structure:
 
 ```typescript
 // types/shapefile/reader.d.ts
-import type { FeatureCollection } from 'geojson';
+import type { FeatureCollection } from "geojson"
 
 export function readShapefile(
   shpBuffer: ArrayBuffer,
-  dbfBuffer?: ArrayBuffer
-): Promise<FeatureCollection>;
+  dbfBuffer?: ArrayBuffer,
+): Promise<FeatureCollection>
 ```
 
 ### Formatting
@@ -187,10 +189,12 @@ export function readShapefile(
 ## Dependencies
 
 ### @wgis/kit
+
 - `shapefile` - Read SHP files
 - `shp-write` - Write SHP files
 
-### @wgis/web  
+### @wgis/web
+
 - `leaflet` - Map rendering
 - `vite` - Build tool
 - `@wgis/kit` - Workspace dependency
@@ -199,11 +203,11 @@ export function readShapefile(
 
 ### Coordinate Systems
 
-| Code | Name | Usage |
-|------|------|-------|
-| WGS84 | GPS coordinates | International standard |
-| GCJ-02 | Mars coordinates | Gaode, Tencent maps |
-| BD-09 | Baidu coordinates | Baidu maps |
+| Code   | Name              | Usage                  |
+| ------ | ----------------- | ---------------------- |
+| WGS84  | GPS coordinates   | International standard |
+| GCJ-02 | Mars coordinates  | Gaode, Tencent maps    |
+| BD-09  | Baidu coordinates | Baidu maps             |
 
 ### GeoJSON Handling
 
@@ -221,7 +225,7 @@ return {
 Access Leaflet via config:
 
 ```javascript
-import { L } from './config'
+import { L } from "./config"
 
 // Use L.DomUtil, L.DomEvent for DOM operations
 L.DomEvent.disableClickPropagation(container)

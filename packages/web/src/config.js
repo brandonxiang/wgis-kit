@@ -1,3 +1,3 @@
-import L from "leaflet";
+import L from "leaflet"
 
-export { L };
+export { L }

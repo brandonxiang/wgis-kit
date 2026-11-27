@@ -1,31 +1,31 @@
-import { defineConfig } from 'vite-plus';
+import { defineConfig } from "vite-plus"
 
 export default defineConfig({
   staged: {
-    '*': 'vp check --fix',
+    "*": "vp check --fix",
   },
   fmt: {
     ignorePatterns: [],
     indent: {
-      type: 'space',
+      type: "space",
       size: 2,
     },
     lineWidth: 120,
     semi: false,
-    quotes: 'single',
-    trailingCommas: 'always',
+    quotes: "single",
+    trailingCommas: "always",
   },
   lint: {
     plugins: null,
     categories: {},
     rules: {
-      'no-unused-vars': 'warn',
-      eqeqeq: 'error',
-      yoda: 'off',
+      "no-unused-vars": "warn",
+      eqeqeq: "error",
+      yoda: "off",
     },
-    ignorePatterns: ['node_modules/', 'dist/', 'types/', '*.min.js'],
+    ignorePatterns: ["node_modules/", "dist/", "types/", "*.min.js"],
     settings: {
-      'jsx-a11y': {
+      "jsx-a11y": {
         polymorphicPropName: null,
         components: {},
         attributes: {},
@@ -58,11 +58,11 @@ export default defineConfig({
       builtin: true,
     },
     globals: {
-      defineProps: 'readonly',
+      defineProps: "readonly",
     },
     options: {
       typeAware: false,
       typeCheck: false,
     },
   },
-});
+})

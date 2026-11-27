@@ -1,7 +1,7 @@
-import vue from '@vitejs/plugin-vue'
+import vue from "@vitejs/plugin-vue"
 
 /** @type { import("vite").UserConfig} */
 export default {
-  base: './',
+  base: "./",
   plugins: [vue()],
 }

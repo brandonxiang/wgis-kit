@@ -13,11 +13,11 @@
 /**
  * Parse DWG file (basic implementation)
  * Note: Full DWG parsing requires commercial libraries or server-side conversion
- * @param {ArrayBuffer} buffer - DWG file content
- * @param {any} options - Options
+ * @param {ArrayBuffer} _buffer - DWG file content
+ * @param {any} _options - Options
  * @returns {{ entities: any[], layers: string[], warning: string }}
  */
-export function parseDwg(buffer, options = {}) {
+export function parseDwg(_buffer, _options = {}) {
   console.warn(
     "DWG parsing is limited. For full support, please:\n" +
       "1. Convert DWG to DXF using external tools\n" +

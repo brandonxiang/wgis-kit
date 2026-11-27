@@ -307,7 +307,6 @@ function convertEllipse(entity, options) {
   const semiMinor = entity.semiMinorAxis * options.scale || entity.semiMinorAxis
 
   const points = []
-  const ratio = semiMinor / semiMajor
   const startAngle = entity.startAngle || 0
   const endAngle = entity.endAngle || 2 * Math.PI
   const segments = 64
