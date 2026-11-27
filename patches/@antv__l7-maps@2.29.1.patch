@@ -1,0 +1,22 @@
+diff --git a/es/maplibre/map.js b/es/maplibre/map.js
+--- a/es/maplibre/map.js
++++ b/es/maplibre/map.js
+@@ -10,5 +10,5 @@
+ import { mat4, vec3 } from 'gl-matrix';
+-import maplibregl from 'maplibre-gl';
++import * as maplibregl from 'maplibre-gl';
+ function loadStyles(css, doc) {
+   var isMiniAli = typeof my !== 'undefined' && !!my && typeof my.showToast === 'function' && my.isFRM !== true;
+   var isWeChatMiniProgram = typeof wx !== 'undefined' && wx !== null && (typeof wx.request !== 'undefined' || typeof wx.miniProgram !== 'undefined');
+diff --git a/lib/maplibre/map.js b/lib/maplibre/map.js
+--- a/lib/maplibre/map.js
++++ b/lib/maplibre/map.js
+@@ -10,7 +10,7 @@
+ var _asyncToGenerator2 = _interopRequireDefault(require("@babel/runtime/helpers/asyncToGenerator"));
+ var _defineProperty2 = _interopRequireDefault(require("@babel/runtime/helpers/defineProperty"));
+ var _glMatrix = require("gl-matrix");
+-var _maplibreGl = _interopRequireDefault(require("maplibre-gl"));
++var _maplibreGl = { default: require("maplibre-gl/dist/maplibre-gl.mjs") };
+ var _pmtiles = require("pmtiles");
+ var _webMercatorViewport = _interopRequireDefault(require("../lib/web-mercator-viewport"));
+ var _types = require("../types");

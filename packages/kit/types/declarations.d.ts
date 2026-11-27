@@ -7,14 +7,6 @@ declare module "shapefile" {
   }>
 }
 
-declare module "shp-write" {
-  const shpwrite: {
-    download(geojson: any, options?: any): void
-    zip(geojson: any, options?: any): Promise<Blob>
-  }
-  export default shpwrite
-}
-
 declare module "dxf" {
   interface DxfEntity {
     type: string

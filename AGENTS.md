@@ -191,7 +191,7 @@ export function readShapefile(
 ### @wgis/kit
 
 - `shapefile` - Read SHP files
-- `shp-write` - Write SHP files
+- `@mapbox/shp-write` - Write SHP files
 
 ### @wgis/web
 

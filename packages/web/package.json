@@ -16,17 +16,17 @@
     "format:fix": "vp fmt src/ --write"
   },
   "dependencies": {
-    "@antv/l7": "^2.23.2",
+    "@antv/l7": "^2.29.1",
     "@antv/l7-draw": "^3.1.5",
     "@antv/l7-leaflet": "^1.0.2",
-    "@antv/l7-maps": "^2.23.2",
+    "@antv/l7-maps": "^2.29.1",
     "@wgis/kit": "workspace:^",
     "leaflet": "^1.9.4",
-    "vue": "^3.5.34",
+    "vue": "^3.5.46",
     "vueleaflet": "^3.0.3"
   },
   "devDependencies": {
-    "@types/leaflet": "^1.9.21",
+    "@types/leaflet": "^1.9.23",
     "@vitejs/plugin-vue": "^6.0.11",
     "vite": "catalog:",
     "vite-plus": "catalog:"

@@ -7,6 +7,19 @@ catalog:
 overrides:
   vite@*: "catalog:"
   vitest@*: "catalog:"
+  "ajv@<6.14.0": "6.14.0"
+  "d3-color@>=1.0.2 <3.1.0": "3.1.1"
+  "fflate@>=0.8.0 <0.8.3": "0.8.3"
+  "lodash@>=4.0.0 <4.18.1": "4.18.1"
+  # L7's map adapter still requests MapLibre 3, which has no patched release.
+  "@antv/l7-maps>maplibre-gl": "6.20.0"
+  "picomatch@>=4.0.0 <4.0.4": "4.0.7"
+  "postcss@>=8.0.0 <8.5.23": "8.5.34"
+  "protocol-buffers-schema@<3.6.1": "3.6.1"
+  "source-map-js@>=1.0.0 <1.2.2": "1.2.4"
+  "vueleaflet>vue": "3.5.46"
+patchedDependencies:
+  "@antv/l7-maps@2.29.1": patches/@antv__l7-maps@2.29.1.patch
 peerDependencyRules:
   allowAny:
     - vitest

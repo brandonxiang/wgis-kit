@@ -19,13 +19,14 @@
     "format:fix": "vp fmt src/ --write"
   },
   "dependencies": {
+    "@mapbox/shp-write": "^0.4.3",
     "dxf": "^5.3.1",
-    "shapefile": "^0.6.6",
-    "shp-write": "^0.3.2"
+    "shapefile": "^0.6.6"
   },
   "devDependencies": {
     "@types/geojson": "^7946.0.16",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
+    "vite": "catalog:",
     "vite-plus": "catalog:",
     "vitest": "catalog:"
   }

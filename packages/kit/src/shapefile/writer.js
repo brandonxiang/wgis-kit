@@ -1,4 +1,4 @@
-import shpwrite from "shp-write"
+import { download, zip } from "@mapbox/shp-write"
 
 /**
  * 将 GeoJSON 导出为 SHP 并下载
@@ -6,13 +6,11 @@ import shpwrite from "shp-write"
  * @param {string} [filename='export'] - 文件名
  */
 export function downloadShapefile(geojson, filename = "export") {
-  const options = {
+  download(geojson, {
     folder: filename,
     outputType: "blob",
     compression: "DEFLATE",
-  }
-
-  shpwrite.download(geojson, options)
+  })
 }
 
 /**
@@ -21,10 +19,5 @@ export function downloadShapefile(geojson, filename = "export") {
  * @returns {Promise<Blob>}
  */
 export async function writeShapefileToBlob(geojson) {
-  const options = {
-    outputType: "blob",
-    compression: "DEFLATE",
-  }
-
-  return shpwrite.zip(geojson, options)
+  return /** @type {Promise<Blob>} */ (zip(geojson, { outputType: "blob", compression: "DEFLATE" }))
 }
