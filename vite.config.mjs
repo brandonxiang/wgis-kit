@@ -5,7 +5,7 @@ export default defineConfig({
     "*": "vp check --fix",
   },
   fmt: {
-    ignorePatterns: [],
+    ignorePatterns: ["**/*.min.js"],
     indent: {
       type: "space",
       size: 2,

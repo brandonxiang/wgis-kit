@@ -9,12 +9,14 @@
   "scripts": {
     "dev": "pnpm --filter @wgis/web run dev",
     "build": "pnpm --filter @wgis/web run build",
+    "build:plugins": "pnpm --filter \"./packages/leaflet-*\" run build",
     "lint": "vp lint packages/",
     "format": "vp fmt packages/",
     "lint:fix": "vp lint packages/ --fix",
     "format:fix": "vp fmt packages/ --write",
     "ts-check": "pnpm --filter @wgis/kit run ts-check",
-    "prepare": "vp config"
+    "prepare": "vp config",
+    "test": "pnpm -r --if-present run test:run"
   },
   "devDependencies": {
     "vite-plus": "catalog:"

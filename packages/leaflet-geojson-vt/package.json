@@ -1,0 +1,54 @@
+{
+  "name": "leaflet-geojson",
+  "version": "1.0.0",
+  "description": "A plugin combining geojson-vt with leafletjs",
+  "keywords": [
+    "geojson-vt",
+    "leaflet"
+  ],
+  "homepage": "https://github.com/brandonxiang/wgis-kit/tree/master/packages/leaflet-geojson-vt#readme",
+  "bugs": {
+    "url": "https://github.com/brandonxiang/wgis-kit/issues"
+  },
+  "license": "MIT",
+  "author": "brandonxiang",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brandonxiang/wgis-kit.git",
+    "directory": "packages/leaflet-geojson-vt"
+  },
+  "source": "src/index.js",
+  "files": [
+    "dist"
+  ],
+  "main": "dist/leaflet-geojson-vt.js",
+  "module": "dist/leaflet-geojson-vt.mjs",
+  "unpkg": "dist/leaflet-geojson-vt.min.js",
+  "exports": {
+    ".": {
+      "import": "./dist/leaflet-geojson-vt.mjs",
+      "require": "./dist/leaflet-geojson-vt.js",
+      "default": "./dist/leaflet-geojson-vt.mjs"
+    }
+  },
+  "scripts": {
+    "dev": "vp dev",
+    "test": "vp test",
+    "test:run": "vp test run",
+    "build": "vp build"
+  },
+  "dependencies": {
+    "geojson-vt": "^3.2.0"
+  },
+  "devDependencies": {
+    "jsdom": "catalog:",
+    "leaflet": "catalog:",
+    "leaflet-v1": "npm:leaflet@1.9.4",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "leaflet": "^1.9.4 || ^2.0.0-beta.6"
+  }
+}

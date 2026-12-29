@@ -1,10 +1,13 @@
 packages:
   - "packages/*"
 catalog:
+  leaflet: 2.0.0-beta.6
+  jsdom: ^27.4.0
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
   vitest: 5.1.1
   vite-plus: 1.8.0
 overrides:
+  "leaflet@2.0.0-beta.5": "catalog:"
   vite@*: "catalog:"
   vitest@*: "catalog:"
   "ajv@<6.14.0": "6.14.0"
@@ -17,8 +20,8 @@ overrides:
   "postcss@>=8.0.0 <8.5.23": "8.5.34"
   "protocol-buffers-schema@<3.6.1": "3.6.1"
   "source-map-js@>=1.0.0 <1.2.2": "1.2.4"
-  "vueleaflet>vue": "3.5.46"
 patchedDependencies:
+  "@antv/l7-leaflet@1.0.2": patches/@antv__l7-leaflet@1.0.2.patch
   "@antv/l7-maps@2.29.1": patches/@antv__l7-maps@2.29.1.patch
 peerDependencyRules:
   allowAny:

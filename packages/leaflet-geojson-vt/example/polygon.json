@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "Sample polygon / 示例面" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [114.03, 22.57],
+            [114.06, 22.57],
+            [114.06, 22.6],
+            [114.03, 22.6],
+            [114.03, 22.57]
+          ]
+        ]
+      }
+    }
+  ]
+}

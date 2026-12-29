@@ -1,0 +1,217 @@
+diff --git a/es/lib/leaflet_l7_plugin.js b/es/lib/leaflet_l7_plugin.js
+index 784ec47393f09675924e9f555e30013ba945b710..d7644bffeb62dbe6b5678b8c3547ff994687b059 100644
+--- a/es/lib/leaflet_l7_plugin.js
++++ b/es/lib/leaflet_l7_plugin.js
+@@ -42,7 +42,7 @@ var LeafletLayer = /*#__PURE__*/function (_L$Layer) {
+       this.container.className = 'leaflet-layer';
+       // @ts-ignore
+       if (this._zoomAnimated) {
+-        L.DomUtil.addClass(this.container, 'leaflet-zoom-animated');
++        this.container.classList.add('leaflet-zoom-animated');
+       }
+       this.getPane().appendChild(this.container);
+       var size = this._map.getSize();
+@@ -55,7 +55,7 @@ var LeafletLayer = /*#__PURE__*/function (_L$Layer) {
+   }, {
+     key: "onRemove",
+     value: function onRemove(map) {
+-      L.DomUtil.remove(this.container);
++      this.container.remove();
+       return this;
+     }
+ 
+@@ -136,7 +136,7 @@ var LeafletLayer = /*#__PURE__*/function (_L$Layer) {
+       var destCenterPoint = this._map.project(center, zoom);
+       var centerOffset = destCenterPoint.subtract(currentCenterPoint);
+       var topLeftOffset = viewHalf.multiplyBy(-scale).add(position).add(viewHalf).subtract(centerOffset);
+-      if (L.Browser.any3d) {
++      if ('transform' in document.documentElement.style) {
+         L.DomUtil.setTransform(this.container, topLeftOffset, scale);
+       } else {
+         L.DomUtil.setPosition(this.container, topLeftOffset);
+diff --git a/es/lib/map.js b/es/lib/map.js
+index a894bbfa360a3a1ef9a77c59fcc8123b813fab79..76bf1c8a174fc2da64e24e2123063a6f8e5a432f 100644
+--- a/es/lib/map.js
++++ b/es/lib/map.js
+@@ -105,7 +105,7 @@ var MapService = /*#__PURE__*/function (_BaseMapService) {
+                   center: (_rest$center = rest.center) === null || _rest$center === void 0 ? void 0 : _rest$center.reverse()
+                 }));
+               }
+-              L.DomUtil.addClass(this.$mapContainer, 'leaflet-zoom-anim');
++              this.$mapContainer.classList.add('leaflet-zoom-anim');
+               this.map.on('zoomanim', this.onAnimZoom.bind(this));
+               this.map.on('moveend', this.update.bind(this));
+ 
+@@ -159,7 +159,7 @@ var MapService = /*#__PURE__*/function (_BaseMapService) {
+       container.style.height = "".concat(size.y, "px");
+       // @ts-ignore
+       if (this.map._zoomAnimated) {
+-        L.DomUtil.addClass(container, 'leaflet-zoom-animated');
++        container.classList.add('leaflet-zoom-animated');
+       }
+       this.sceneContainer = container;
+       return container;
+@@ -178,7 +178,7 @@ var MapService = /*#__PURE__*/function (_BaseMapService) {
+       // invert map position
+       // @ts-ignore
+       var offset = this.map._getMapPanePos().multiplyBy(-1);
+-      L.DomUtil.removeClass(this.sceneContainer, 'leaflet-zoom-animated');
++      this.sceneContainer.classList.remove('leaflet-zoom-animated');
+       L.DomUtil.setPosition(this.sceneContainer, offset);
+       // @ts-ignore
+ 
+@@ -199,7 +199,7 @@ var MapService = /*#__PURE__*/function (_BaseMapService) {
+     value: function onAnimZoom(ev) {
+       // @ts-ignore
+       if (this.map._zoomAnimated) {
+-        L.DomUtil.addClass(this.sceneContainer, 'leaflet-zoom-animated');
++        this.sceneContainer.classList.add('leaflet-zoom-animated');
+       }
+       this.updateTransform(ev.center, ev.zoom);
+     }
+@@ -215,7 +215,7 @@ var MapService = /*#__PURE__*/function (_BaseMapService) {
+         destCenterPoint = this.map.project(center, zoom),
+         centerOffset = destCenterPoint.subtract(currentCenterPoint),
+         topLeftOffset = viewHalf.multiplyBy(-scale).add(position).add(viewHalf).subtract(centerOffset);
+-      if (L.Browser.any3d) {
++      if ('transform' in document.documentElement.style) {
+         L.DomUtil.setTransform(container, topLeftOffset, scale);
+       } else {
+         L.DomUtil.setPosition(container, topLeftOffset);
+@@ -246,3 +246,27 @@ var MapService = /*#__PURE__*/function (_BaseMapService) {
+   return MapService;
+ }(BaseMapService);
+ export { MapService as default };
++// Leaflet 2 replaced mouse events with pointer events.
++const pointerEvents = {
++  mousedown: 'pointerdown', mouseup: 'pointerup', mousemove: 'pointermove',
++  mouseover: 'pointerover', mouseout: 'pointerout',
++};
++for (const method of ['on', 'off']) {
++  const original = MapService.prototype[method];
++  MapService.prototype[method] = function (type, ...args) {
++    return original.call(this, pointerEvents[type] || type, ...args);
++  };
++}
++// An injected Leaflet map belongs to VueLeaflet, not to the L7 scene.
++const originalDestroy = MapService.prototype.destroy;
++MapService.prototype.destroy = function () {
++  if (!this.config?.mapInstance) return originalDestroy.call(this);
++  const map = this.map;
++  for (const [event, handlers] of this.evtCbProxyMap) {
++    for (const handler of handlers.values()) map.off(event, handler);
++  }
++  this.evtCbProxyMap.clear();
++  this.map = undefined;
++  try { return originalDestroy.call(this); }
++  finally { this.map = map; }
++};
+diff --git a/lib/lib/leaflet_l7_plugin.js b/lib/lib/leaflet_l7_plugin.js
+index d4148421c56d061b92d28a15c2bdcb0d5432bc3a..5911e12b34b1889f53415c1449771e575ac25cea 100644
+--- a/lib/lib/leaflet_l7_plugin.js
++++ b/lib/lib/leaflet_l7_plugin.js
+@@ -48,7 +48,7 @@ var LeafletLayer = class extends L.Layer {
+     this.container = L.DomUtil.create("div");
+     this.container.className = "leaflet-layer";
+     if (this._zoomAnimated) {
+-      L.DomUtil.addClass(this.container, "leaflet-zoom-animated");
++      this.container.classList.add("leaflet-zoom-animated");
+     }
+     this.getPane().appendChild(this.container);
+     const size = this._map.getSize();
+@@ -59,7 +59,7 @@ var LeafletLayer = class extends L.Layer {
+     return this;
+   }
+   onRemove(map) {
+-    L.DomUtil.remove(this.container);
++    this.container.remove();
+     return this;
+   }
+   /**
+@@ -116,7 +116,7 @@ var LeafletLayer = class extends L.Layer {
+     const destCenterPoint = this._map.project(center, zoom);
+     const centerOffset = destCenterPoint.subtract(currentCenterPoint);
+     const topLeftOffset = viewHalf.multiplyBy(-scale).add(position).add(viewHalf).subtract(centerOffset);
+-    if (L.Browser.any3d) {
++    if ('transform' in document.documentElement.style) {
+       L.DomUtil.setTransform(this.container, topLeftOffset, scale);
+     } else {
+       L.DomUtil.setPosition(this.container, topLeftOffset);
+diff --git a/lib/lib/map.js b/lib/lib/map.js
+index 563bac518b2ff19e207251c252926fe21916e11a..d3a5474212894ef78edbb1356ecfe73fbbf5aa50 100644
+--- a/lib/lib/map.js
++++ b/lib/lib/map.js
+@@ -86,7 +86,7 @@ var MapService = class extends import_l7.BaseMapService {
+         center: (_a = rest.center) == null ? void 0 : _a.reverse()
+       });
+     }
+-    L.DomUtil.addClass(this.$mapContainer, "leaflet-zoom-anim");
++    this.$mapContainer.classList.add("leaflet-zoom-anim");
+     this.map.on("zoomanim", this.onAnimZoom.bind(this));
+     this.map.on("moveend", this.update.bind(this));
+     this.handleCameraChanged();
+@@ -117,7 +117,7 @@ var MapService = class extends import_l7.BaseMapService {
+     container.style.width = `${size.x}px`;
+     container.style.height = `${size.y}px`;
+     if (this.map._zoomAnimated) {
+-      L.DomUtil.addClass(container, "leaflet-zoom-animated");
++      container.classList.add("leaflet-zoom-animated");
+     }
+     this.sceneContainer = container;
+     return container;
+@@ -130,7 +130,7 @@ var MapService = class extends import_l7.BaseMapService {
+     this.sceneContainer.style.width = `${size.x}px`;
+     this.sceneContainer.style.height = `${size.y}px`;
+     const offset = this.map._getMapPanePos().multiplyBy(-1);
+-    L.DomUtil.removeClass(this.sceneContainer, "leaflet-zoom-animated");
++    this.sceneContainer.classList.remove("leaflet-zoom-animated");
+     L.DomUtil.setPosition(this.sceneContainer, offset);
+     this.handleCameraChanged();
+   }
+@@ -142,14 +142,14 @@ var MapService = class extends import_l7.BaseMapService {
+   }
+   onAnimZoom(ev) {
+     if (this.map._zoomAnimated) {
+-      L.DomUtil.addClass(this.sceneContainer, "leaflet-zoom-animated");
++      this.sceneContainer.classList.add("leaflet-zoom-animated");
+     }
+     this.updateTransform(ev.center, ev.zoom);
+   }
+   updateTransform(center, zoom) {
+     const container = this.sceneContainer;
+     const scale = this.map.getZoomScale(zoom, this.map.getZoom()), position = L.DomUtil.getPosition(container), viewHalf = this.map.getSize().multiplyBy(0.5), currentCenterPoint = this.map.project(this.map.getCenter(), zoom), destCenterPoint = this.map.project(center, zoom), centerOffset = destCenterPoint.subtract(currentCenterPoint), topLeftOffset = viewHalf.multiplyBy(-scale).add(position).add(viewHalf).subtract(centerOffset);
+-    if (L.Browser.any3d) {
++    if ('transform' in document.documentElement.style) {
+       L.DomUtil.setTransform(container, topLeftOffset, scale);
+     } else {
+       L.DomUtil.setPosition(container, topLeftOffset);
+@@ -171,3 +171,29 @@ var MapService = class extends import_l7.BaseMapService {
+     return this.map.latLngToContainerPoint([lat, lng]);
+   }
+ };
++
++// Leaflet 2 replaced mouse events with pointer events.
++const pointerEvents = {
++  mousedown: 'pointerdown', mouseup: 'pointerup', mousemove: 'pointermove',
++  mouseover: 'pointerover', mouseout: 'pointerout',
++};
++for (const method of ['on', 'off']) {
++  const original = MapService.prototype[method];
++  MapService.prototype[method] = function (type, ...args) {
++    return original.call(this, pointerEvents[type] || type, ...args);
++  };
++}
++
++// An injected Leaflet map belongs to VueLeaflet, not to the L7 scene.
++const originalDestroy = MapService.prototype.destroy;
++MapService.prototype.destroy = function () {
++  if (!this.config?.mapInstance) return originalDestroy.call(this);
++  const map = this.map;
++  for (const [event, handlers] of this.evtCbProxyMap) {
++    for (const handler of handlers.values()) map.off(event, handler);
++  }
++  this.evtCbProxyMap.clear();
++  this.map = undefined;
++  try { return originalDestroy.call(this); }
++  finally { this.map = map; }
++};

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leaflet marker highlight / 标记高亮</title>
+    <style>
+      html,
+      body,
+      #map {
+        height: 100%;
+        margin: 0;
+      }
+      .custom-marker {
+        font-size: 30px;
+      }
+      #flash {
+        position: absolute;
+        top: 12px;
+        left: 60px;
+        z-index: 1000;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="map"></div>
+    <button id="flash">Timed highlight / 定时高亮</button>
+    <script type="module">
+      import { Map, Marker, TileLayer, DivIcon } from "leaflet"
+      import "leaflet/dist/leaflet.css"
+      import "../index.js"
+
+      const map = new Map("map").setView([51.505, -0.09], 13)
+      new TileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "© OpenStreetMap contributors",
+      }).addTo(map)
+      new Marker([51.5, -0.09], {
+        highlight: "permanent",
+        icon: new DivIcon({ html: "📍", className: "custom-marker", iconSize: [32, 32] }),
+      }).addTo(map)
+      new Marker([51.5, -0.15], {
+        highlight: "temporary",
+        icon: new DivIcon({ html: "📍", className: "custom-marker", iconSize: [32, 32] }),
+      }).addTo(map)
+      const marker = new Marker([51.52, -0.09], {
+        icon: new DivIcon({ html: "📍", className: "custom-marker", iconSize: [32, 32] }),
+      }).addTo(map)
+      document
+        .getElementById("flash")
+        .addEventListener("click", () => marker.showTimerHighlight("permanent", 2000))
+    </script>
+  </body>
+</html>

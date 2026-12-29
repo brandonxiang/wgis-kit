@@ -317,7 +317,7 @@ export function createToolPanel(map, options = {}) {
   let currentGeojson = null
   let currentLayer = null
   let currentAnalysis = null
-  const analysisLayer = L.layerGroup().addTo(map)
+  const analysisLayer = new L.LayerGroup().addTo(map)
   const analysisFeatures = []
   let lastClickedPoint = null
   let selectedTab = "geojson"
@@ -528,14 +528,14 @@ export function createToolPanel(map, options = {}) {
         map.removeLayer(currentLayer)
       }
 
-      currentLayer = L.geoJSON(currentGeojson, {
+      currentLayer = new L.GeoJSON(currentGeojson, {
         style: {
           color: "#3388ff",
           weight: 2,
           fillOpacity: 0.3,
         },
         pointToLayer: (feature, latlng) => {
-          return L.circleMarker(latlng, {
+          return new L.CircleMarker(latlng, {
             radius: 6,
             fillColor: "#3388ff",
             color: "#fff",
@@ -824,7 +824,9 @@ export function createToolPanel(map, options = {}) {
   }
 
   function syncExportButton() {
-    exportBtn.disabled = !getExportGeojson().features.length
+    const data = getExportGeojson()
+    exportBtn.disabled = !data.features.length
+    options.onDataChange?.(data)
   }
 
   function syncAnalysisPanel() {
@@ -1026,7 +1028,7 @@ export function createToolPanel(map, options = {}) {
     analysisLayer.clearLayers()
     if (!analysisFeatures.length) return
 
-    L.geoJSON(
+    new L.GeoJSON(
       {
         type: "FeatureCollection",
         features: analysisFeatures,
@@ -1039,7 +1041,7 @@ export function createToolPanel(map, options = {}) {
           fillOpacity: 0.18,
         },
         pointToLayer: (feature, latlng) =>
-          L.circleMarker(latlng, {
+          new L.CircleMarker(latlng, {
             radius: feature.properties?.analysisType === "intersection" ? 6 : 7,
             fillColor: "#ff8f00",
             color: "#fff",

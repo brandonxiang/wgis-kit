@@ -1,0 +1,52 @@
+{
+  "name": "leafletpicturemarker",
+  "version": "1.0.0",
+  "description": "Canvas picture markers for Leaflet 1.9 and 2.0",
+  "keywords": [
+    "canvas",
+    "leaflet",
+    "marker",
+    "picture"
+  ],
+  "homepage": "https://github.com/brandonxiang/wgis-kit/tree/master/packages/leaflet-picture-marker#readme",
+  "bugs": {
+    "url": "https://github.com/brandonxiang/wgis-kit/issues"
+  },
+  "license": "MIT",
+  "author": "brandonxiang",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brandonxiang/wgis-kit.git",
+    "directory": "packages/leaflet-picture-marker"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "dist/leaflet-picture-marker.js",
+  "module": "dist/leaflet-picture-marker.mjs",
+  "unpkg": "dist/leaflet-picture-marker.min.js",
+  "exports": {
+    ".": {
+      "import": "./dist/leaflet-picture-marker.mjs",
+      "require": "./dist/leaflet-picture-marker.js",
+      "default": "./dist/leaflet-picture-marker.mjs"
+    }
+  },
+  "scripts": {
+    "dev": "vp dev",
+    "test": "vp test",
+    "test:run": "vp test run",
+    "build": "vp build"
+  },
+  "devDependencies": {
+    "jsdom": "catalog:",
+    "leaflet": "catalog:",
+    "leaflet-v1": "npm:leaflet@1.9.4",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "leaflet": "^1.9.4 || ^2.0.0-beta.6"
+  }
+}

@@ -2,9 +2,8 @@ import { L } from "./config"
 import { L7Layer } from "@antv/l7-leaflet"
 import { DrawCircle, DrawEvent, DrawLine, DrawPoint, DrawPolygon, DrawRect } from "@antv/l7-draw"
 
-let drawInstance = null
-
 export function createDrawTool(map, options = {}) {
+  let drawInstance = null
   const defaultOptions = {
     position: "topright",
     drawStyles: {
@@ -96,6 +95,7 @@ export function createDrawTool(map, options = {}) {
   let currentMode = null
   const drawInstances = []
   const changeListeners = new Set()
+  let destroyed = false
 
   container.querySelectorAll(".draw-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -218,6 +218,15 @@ export function createDrawTool(map, options = {}) {
     exportToGeoJSON,
     onChange,
     clearAllFeatures,
+    destroy() {
+      if (destroyed) return
+      destroyed = true
+      changeListeners.clear()
+      clearAllFeatures()
+      scene.destroy()
+      l7Layer.remove()
+      container.remove()
+    },
   }
 }
 

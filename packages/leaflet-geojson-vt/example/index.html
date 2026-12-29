@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="initial-scale=1.0, maximum-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>leaflet-geojson-vt</title>
+
+    <style>
+      body {
+        padding: 0;
+        margin: 0;
+      }
+
+      html,
+      body,
+      #map {
+        height: 100%;
+        width: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="map"></div>
+    <script type="module">
+      import { Map, TileLayer, LayersControl } from "leaflet"
+      import "leaflet/dist/leaflet.css"
+      import { geojsonVt } from "../src/index.js"
+
+      let map
+      let layerControl
+
+      function initMap() {
+        const osm = new TileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png")
+        const geoq = new TileLayer(
+          "//map.geoq.cn/ArcGIS/rest/services/ChinaOnlineStreetPurplishBlue/MapServer/tile/{z}/{y}/{x}",
+        )
+        map = new Map("map", {
+          center: [22.5885, 114.0537],
+          zoom: 14,
+          layers: [geoq],
+        })
+        layerControl = new LayersControl(
+          {
+            osm: osm,
+            geoq: geoq,
+          },
+          {},
+        ).addTo(map)
+      }
+
+      const get = async (url) => {
+        const res = await fetch(url)
+        return await res.json()
+      }
+
+      const drawCanvasLayer = async (url, _name, options) => {
+        const name = _name || "canvas"
+        const json = await get(url)
+        const canvasLayer = geojsonVt(json, options).addTo(map)
+        layerControl.addOverlay(canvasLayer, name)
+      }
+
+      function main() {
+        initMap()
+        const options = {
+          maxZoom: 16,
+          tolerance: 3,
+          debug: 0,
+          style: {
+            fillColor: "#1EB300",
+            color: "#F2FF00",
+            opacity: 0.5,
+            weight: 2,
+            fillOpacity: 0.5,
+          },
+        }
+        drawCanvasLayer("./polygon.json", "polygon", options)
+        drawCanvasLayer("./greenway.json", "polyline", options)
+        drawCanvasLayer("./busstop.json", "point", options)
+      }
+
+      main()
+    </script>
+  </body>
+</html>

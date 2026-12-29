@@ -13,7 +13,9 @@
     "lint": "vp lint src/",
     "format": "vp fmt src/",
     "lint:fix": "vp lint src/ --fix",
-    "format:fix": "vp fmt src/ --write"
+    "format:fix": "vp fmt src/ --write",
+    "test": "vp test",
+    "test:run": "vp test run"
   },
   "dependencies": {
     "@antv/l7": "^2.29.1",
@@ -21,14 +23,19 @@
     "@antv/l7-leaflet": "^1.0.2",
     "@antv/l7-maps": "^2.29.1",
     "@wgis/kit": "workspace:^",
-    "leaflet": "^1.9.4",
-    "vue": "^3.5.46",
-    "vueleaflet": "^3.0.3"
+    "leaflet": "catalog:",
+    "leaflet-geojson": "workspace:^",
+    "leaflet.marker.highlight": "workspace:^",
+    "leafletpicturemarker": "workspace:^",
+    "vue": "3.6.0-rc.17",
+    "vue-router": "^4.6.4",
+    "vueleaflet": "4.0.0-beta.2"
   },
   "devDependencies": {
-    "@types/leaflet": "^1.9.23",
     "@vitejs/plugin-vue": "^6.0.11",
+    "jsdom": "catalog:",
     "vite": "catalog:",
-    "vite-plus": "catalog:"
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
   }
 }

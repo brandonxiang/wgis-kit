@@ -1,0 +1,54 @@
+{
+  "name": "leaflet.marker.highlight",
+  "version": "0.0.4",
+  "description": "Highlight performance for L.marker",
+  "keywords": [
+    "highlight",
+    "leaflet",
+    "marker"
+  ],
+  "homepage": "https://github.com/brandonxiang/wgis-kit/tree/master/packages/leaflet-marker-highlight#readme",
+  "bugs": {
+    "url": "https://github.com/brandonxiang/wgis-kit/issues"
+  },
+  "license": "MIT",
+  "author": "brandonxiang",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brandonxiang/wgis-kit.git",
+    "directory": "packages/leaflet-marker-highlight"
+  },
+  "source": "index.js",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": true,
+  "main": "dist/leaflet-marker-highlight.js",
+  "module": "dist/leaflet-marker-highlight.mjs",
+  "unpkg": "dist/leaflet-marker-highlight.min.js",
+  "exports": {
+    ".": {
+      "import": "./dist/leaflet-marker-highlight.mjs",
+      "require": "./dist/leaflet-marker-highlight.js",
+      "default": "./dist/leaflet-marker-highlight.mjs"
+    },
+    "./style.css": "./dist/leaflet-marker-highlight.css"
+  },
+  "scripts": {
+    "dev": "vp dev",
+    "test": "vp test",
+    "test:run": "vp test run",
+    "build": "vp build"
+  },
+  "devDependencies": {
+    "jsdom": "catalog:",
+    "leaflet": "catalog:",
+    "leaflet-v1": "npm:leaflet@1.9.4",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "leaflet": "^1.9.4 || ^2.0.0-beta.6"
+  }
+}

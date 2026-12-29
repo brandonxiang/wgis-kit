@@ -3,10 +3,13 @@
 ## Project Overview
 
 wgis-kit is a WebGIS toolkit monorepo focused on coordinate transformation and map visualization.
-Built with pnpm workspaces, it contains two packages:
+Built with pnpm workspaces, it contains five packages:
 
 - `@wgis/kit` - Core library for coordinate conversion and shapefile I/O
 - `@wgis/web` - Leaflet-based web application for map visualization
+- `leafletpicturemarker` - Canvas picture markers, in `packages/leaflet-picture-marker`
+- `leaflet-geojson` - GeoJSON vector tiles, in `packages/leaflet-geojson-vt`
+- `leaflet.marker.highlight` - Marker highlight effects, in `packages/leaflet-marker-highlight`
 
 ## Project Structure
 
@@ -19,13 +22,16 @@ wgis-kit/
 │   │   │   ├── utils/          # Coordinate transforms
 │   │   │   └── shapefile/      # SHP read/write
 │   │   └── types/              # TypeScript declarations
-│   └── web/                    # Web application
-│       ├── src/
-│       │   ├── index.js        # App entry
-│       │   ├── components/     # UI components
-│       │   ├── config.js       # Leaflet config
-│       │   └── background-layer.js  # Tile layers
-│       └── demo-data/          # Sample GeoJSON/SHP files
+│   ├── web/                    # Web application
+│   │   ├── src/
+│   │   │   ├── index.js        # App entry
+│   │   │   ├── components/     # UI components
+│   │   │   ├── config.js       # Leaflet config
+│   │   │   └── background-layer.js  # Tile layers
+│   │   └── demo-data/          # Sample GeoJSON/SHP files
+│   ├── leaflet-picture-marker/    # Canvas picture marker plugin
+│   ├── leaflet-geojson-vt/        # GeoJSON vector tile plugin
+│   └── leaflet-marker-highlight/  # Marker highlight plugin
 ├── package.json                # Root workspace config
 └── pnpm-lock.yaml
 ```
@@ -41,6 +47,12 @@ pnpm dev
 
 # Build for production
 pnpm build
+
+# Build all three imported Leaflet plugins with Vite+
+pnpm build:plugins
+
+# Run all unit and integration tests once
+pnpm test
 
 # Generate TypeScript declarations for @wgis/kit
 pnpm --filter @wgis/kit run tsd
@@ -68,10 +80,35 @@ pnpm --filter @wgis/web <command>
 
 ## Testing
 
-No test framework is currently configured. When adding tests:
+- Use Vitest through `vite-plus/test` and `vp test`.
+- Place tests in `__tests__/` directories or `*.test.js` files.
+- `pnpm test` runs all package suites once; CI uses the same command.
+- Each Leaflet plugin tests both 1.9.4 and the workspace catalog's 2.0 beta via `scripts/leaflet-tests.mjs`.
+- Use real Leaflet classes in jsdom; mock browser image/canvas APIs when needed.
+- Use `vp dev` and `vp build` for plugin development and library builds.
 
-- Consider using Vitest for its Vite integration
-- Place tests in `__tests__/` directories or `*.test.js` files
+## Leaflet Compatibility
+
+- The workspace catalog pins Leaflet 2.0.0-beta.6; plugins also support Leaflet 1.9.4.
+- Use named or namespace imports, native classes and constructors instead of removed factories or `Class.extend`.
+- Use `Util.setOptions` / `Util.stamp` and native DOM `classList` / `remove()`.
+- Do not mutate Leaflet ES module namespaces; export plugin classes and factory functions.
+- Web uses vueleaflet 4.0.0-beta.2 and its required Vue 3.6 prerelease. Preserve a single shared Vue instance.
+- `patches/@antv__l7-leaflet@1.0.2.patch` adapts the L7 bridge to Leaflet 2 DOM and pointer events.
+
+## License
+
+- Keep a single `LICENSE` at the repository root; do not add package-level license files.
+- Package README license links should point to `../../LICENSE`.
+
+## Web Frontend
+
+- `src/router.js` uses Vue Router hash history: `/` for the introduction site and `/demo` for the lazy-loaded playground.
+- Keep all website and playground controls bilingual. Preferences default to English and dark mode and persist through `src/preferences.js`.
+- `src/demo-layers.js` connects the three workspace plugins to real Leaflet layers; Vite aliases these packages to workspace source for development, builds and tests.
+- Use `toRaw` when retrieving native map instances from the VueLeaflet provider. Do not pass Vue proxies into imperative Leaflet or L7 APIs.
+- Destroy the L7 scene before removing its DOM container. The L7 patch preserves maps owned by VueLeaflet during scene cleanup.
+- `src/legacy-i18n.js` localizes the existing imperative GIS toolbox without recreating file inputs or resetting user data.
 
 ## Code Style Guidelines
 
