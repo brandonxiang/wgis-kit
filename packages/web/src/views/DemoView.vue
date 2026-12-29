@@ -14,8 +14,9 @@ const { text, theme } = usePreferences()
 const map = shallowRef(null)
 const data = shallowRef(null)
 const tab = ref("plugins")
+const toolsOpen = ref(true)
 const selectedLayerKey = ref("adaptive")
-const coordinate = ref("37.7760° N, 122.4240° W")
+const coordinate = ref("37.7760°, -122.4240°")
 const zoom = ref(13)
 const mapTools = ref(null)
 onBeforeRouteLeave(() => mapTools.value?.destroy())
@@ -72,7 +73,7 @@ const basemapNames = {
 </script>
 
 <template>
-  <main class="demo-page">
+  <main class="demo-page" :class="{ 'tools-collapsed': !toolsOpen }">
     <div class="demo-topbar">
       <div>
         <RouterLink to="/">{{ text("Overview", "概览") }}</RouterLink><span>/</span
@@ -82,6 +83,18 @@ const basemapNames = {
       <p>
         {{ text("A real map. All the tools. Yours to explore.", "真实地图，完整工具，自由探索。") }}
       </p>
+      <button
+        class="demo-toolbox-toggle"
+        :aria-label="
+          toolsOpen ? text('Hide toolbox', '收起工具箱') : text('Show toolbox', '展开工具箱')
+        "
+        :aria-expanded="toolsOpen"
+        aria-controls="demo-toolbox"
+        @click="toolsOpen = !toolsOpen"
+      >
+        <UiIcon name="layers" :size="16" />
+        {{ toolsOpen ? text("Hide tools", "收起工具") : text("Show tools", "展开工具") }}
+      </button>
       <a href="https://github.com/brandonxiang/wgis-kit" target="_blank" rel="noopener noreferrer"
         >{{ text("View source", "查看源码") }}<UiIcon name="external" :size="13"
       /></a>
@@ -132,7 +145,7 @@ const basemapNames = {
           ><span>ZOOM {{ zoom }}</span><span>WGS84</span>
         </div>
       </section>
-      <aside class="demo-sidebar">
+      <aside id="demo-toolbox" class="demo-sidebar">
         <div class="toolbox-tabs" role="tablist" :aria-label="text('Toolbox', '工具箱')">
           <button
             id="plugins-tab"

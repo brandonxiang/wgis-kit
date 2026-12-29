@@ -8,7 +8,7 @@ const { locale, theme, text, setLocale, toggleTheme } = usePreferences()
 </script>
 
 <template>
-  <header class="site-header">
+  <header class="site-header" :class="{ 'demo-header': route.name === 'demo' }">
     <div class="header-inner">
       <RouterLink to="/" class="brand" aria-label="wgis-kit home">
         <span class="brand-symbol"><UiIcon name="layers" :size="22" /></span>
